@@ -129,10 +129,10 @@ There are two routes, and the cheap one is easy to miss:
   agent, no tokens, the thinking happens in the session. It answers the
   conversation with `messages.send` and closes the run with
   `agents.task_complete`.
-  Name the machine with `target_session` on `agents.trigger_create`, the way
-  the desktop list spells it —
-  without it the run is deliverable only while exactly ONE desktop is
-  connected and refuses the moment a second window opens.
+  Name the machine on the AGENT (`agents.update` with `target_session`, the way
+  the desktop list spells it); a trigger takes no session. Without it the run
+  is deliverable only while exactly ONE desktop is connected and refuses the
+  moment a second window opens.
 
   Step 3's draft advice does not apply here. Nothing gates this route on the
   trigger's send mode, and the session replies over its own connection, which
