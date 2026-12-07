@@ -26,7 +26,17 @@ One tool decides: `channels.connect`.
      channel is connected by the person, not by the tool. Paste the
      `connect_url` as-is and say the one line in `what_the_person_does`.
      Do not describe where the button is in settings; the link opens the
-     dialog directly.
+     dialog directly. That link needs a DialogBrain login.
+   - **The person has no DialogBrain login** (you answer them in a
+     messenger, or they are a client's employee) and the channel is
+     WhatsApp, Telegram or Viber → call `channels.connect_session.start`
+     (`channel`, `method`) and give them its `page_url`, as it is, on a
+     line of its own. The page draws the code, keeps it current and takes
+     whatever has to be typed; it works for 30 minutes. Then poll
+     `channels.connect_session.get` until `connected`. Pick the method by
+     where they read you: a code is scanned from ANOTHER screen, so for a
+     person on the phone that holds the account start with
+     `method: "pairing_code"` (WhatsApp) or `"phone"` (Telegram).
    - Error `"billing_required"` → give the `billing_url` from the error's
      data (it is also in the text); nothing works until that is done.
    - Error `"permission_denied"` → the person is a viewer, or the call has no
@@ -42,6 +52,12 @@ One tool decides: `channels.connect`.
 - Never ask for or relay a WhatsApp, Telegram, Instagram or Google password.
   Those channels are interactive on purpose: the sign-in must not travel
   through a chat. Give the link.
+- Never ask a person to send you their phone number, a sign-in code or a
+  two-step password in the chat, and never pass on one they sent anyway:
+  Telegram cancels a sign-in code that was typed into a Telegram chat, and
+  the chat keeps it. They are typed on the `page_url` page only.
+- Never draw the `qr` string yourself or send it as text. It changes every
+  20-30 seconds; the page shows the current one.
 - Never say "I connected it" when `needs_person` is true. The person does
   the connecting; you gave the link.
 - A website widget is not a channel to connect: use the
