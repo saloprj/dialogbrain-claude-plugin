@@ -22,14 +22,11 @@ One tool decides: `channels.connect`.
      account password. The person must also give the IMAP and SMTP hosts
      (well known for major providers; ask otherwise). For Gmail prefer the
      link (Google sign-in) over IMAP.
-   - If the answer has `needs_person` true → this is not an error: the
-     channel is connected by the person, not by the tool. Paste the
-     `connect_url` as-is and say the one line in `what_the_person_does`.
-     Do not describe where the button is in settings; the link opens the
-     dialog directly. That link needs a DialogBrain login.
-   - **The person has no DialogBrain login** (you answer them in a
-     messenger, or they are a client's employee) and the channel is
-     WhatsApp, Telegram or Viber → call `channels.connect_session.start`
+   - **You answer the person in a messenger chat** (a bot, a client's
+     panel bot, any chat outside the DialogBrain app: they have no
+     DialogBrain login) and the channel is
+     WhatsApp, Telegram or Viber → do not send `connect_url`; call
+     `channels.connect_session.start`
      (`channel`, `method`) and give them its `page_url`, as it is, on a
      line of its own. The page draws the code, keeps it current and takes
      whatever has to be typed; it works for 30 minutes. Then poll
@@ -37,6 +34,12 @@ One tool decides: `channels.connect`.
      where they read you: a code is scanned from ANOTHER screen, so for a
      person on the phone that holds the account start with
      `method: "pairing_code"` (WhatsApp) or `"phone"` (Telegram).
+   - Otherwise, if the answer has `needs_person` true → this is not an
+     error: the channel is connected by the person, not by the tool. Paste
+     the `connect_url` as-is and say the one line in
+     `what_the_person_does`. Do not describe where the button is in
+     settings; the link opens the dialog directly. That link needs a
+     DialogBrain login.
    - Error `"billing_required"` → give the `billing_url` from the error's
      data (it is also in the text); nothing works until that is done.
    - Error `"permission_denied"` → the person is a viewer, or the call has no
