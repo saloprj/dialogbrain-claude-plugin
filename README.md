@@ -51,6 +51,9 @@ Ask in plain words; the matching skill loads on its own, and only then.
 - **first-message** — "write to this new number / handle / address": the exact
   form for a first message on each channel (WhatsApp or SMS to a number, a
   Telegram @username, email, LinkedIn, Discord, X) and the account it goes from.
+- **team-access** — "X should see only their own chats": restricts a member to
+  their channels and chats, opens a chat to them, invites someone restricted, and
+  finds out how a person sees chats they should not (a shared key, an integration).
 - **react-to-events** — "tell me when this person writes", "watch this group",
   "notify me on every new lead": narrows the trigger to the messages you care
   about, then picks what happens — a reply, a note to you, a human takeover, a
