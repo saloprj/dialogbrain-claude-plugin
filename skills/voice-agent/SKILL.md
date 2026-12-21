@@ -12,7 +12,7 @@ This is the tool sequence.
 
 1. **Collect**: what the agent says when it picks up, what it may book or
    promise, the language(s), and which number or channel it answers on (a
-   Twilio/Telnyx number, a Telegram account, WhatsApp, a web widget).
+   Twilio/Telnyx number, a number of the workspace's own SIP provider (`sip_voice`), a Telegram account, WhatsApp, a web widget).
 2. **Create** with `agents.create` (`name`, `description`, `prompt_text` with
    the greeting as its first sentence, `send_mode` `"auto"` — a voice agent
    cannot draft, it speaks). Then `agents.update` with the voice settings:
