@@ -18,19 +18,25 @@ it only when the person asks for exactly that.
 ## 1. Can this machine render
 
 ```bash
-command -v ffmpeg node; node -v; echo "${HYPERFRAMES_BROWSER_PATH:-no shared browser}"
+command -v ffmpeg node dialogbrain-video-run; node -v; echo "${HYPERFRAMES_BROWSER_PATH:-no shared browser}"
 ```
 
-- Needed: ffmpeg and Node 22.19 or newer. If `node -v` is older and the machine
-  has a newer one beside it (look in /opt/node-v22*/bin), put that folder first
-  in PATH for the commands below.
-- On a DialogBrain session server the browser is shared and its path is in
-  HYPERFRAMES_BROWSER_PATH. If that is empty or ffmpeg is missing there, say that
-  video rendering is not set up on this server yet and stop. Do not install
-  system packages and do not download a browser: on a shared server neither
-  works.
-- On a person's own computer HyperFrames downloads its browser at the first
-  render.
+Needed everywhere: ffmpeg. Then the first of these that is true:
+
+- **The command dialogbrain-video-run is there** (a DialogBrain session
+  server): put it in front of EVERY hyperframes command below
+  (`dialogbrain-video-run npx -y hyperframes@0.10.72 ...`). It gives the
+  command the server's shared browser, a Node new enough, and a network of
+  its own, without which the render cannot load its own page.
+- **HYPERFRAMES_BROWSER_PATH is set** (a session server that already runs you
+  in a network of your own): run the commands as written.
+- **Neither**: a person's own computer, or a server not set up for video. Run
+  the commands as written, with Node 22.19 or newer (if `node -v` is older and
+  a newer one lies beside it, in /opt/node-v22*/bin, put that folder first in
+  PATH); HyperFrames downloads its browser at the first render. Do not install
+  system packages. If ffmpeg is missing, or the first command cannot start its
+  browser or fails as "If a command fails" below says, tell the person that
+  video rendering is not set up on this machine and stop.
 
 ## 2. Agree on the film in one message
 
@@ -111,10 +117,12 @@ processor core:
   movement.
 - One render at a time.
 
-If a command fails with ERR_CONNECTION_REFUSED at localhost, this machine does
-not let the session reach its own local server, and no setting of yours changes
-that: say that video rendering is not available on this server yet and stop.
-Do not retry and do not look for a way around it.
+If a command fails with ERR_CONNECTION_REFUSED at localhost, the machine does
+not let you reach your own local server. With dialogbrain-video-run on the
+machine, you left it out: run the command through it. If the failure is that
+command's own (it cannot make its network), or the machine has no such
+command, nothing of yours changes that: say that video rendering is not
+available on this machine and stop. Do not look for a way around it.
 
 ## 5. Hand it over
 
