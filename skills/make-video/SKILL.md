@@ -21,7 +21,9 @@ it only when the person asks for exactly that.
 command -v ffmpeg node; node -v; echo "${HYPERFRAMES_BROWSER_PATH:-no shared browser}"
 ```
 
-- Needed: ffmpeg and Node 22 or newer.
+- Needed: ffmpeg and Node 22.19 or newer. If `node -v` is older and the machine
+  has a newer one beside it (look in /opt/node-v22*/bin), put that folder first
+  in PATH for the commands below.
 - On a DialogBrain session server the browser is shared and its path is in
   HYPERFRAMES_BROWSER_PATH. If that is empty or ffmpeg is missing there, say that
   video rendering is not set up on this server yet and stop. Do not install
@@ -109,6 +111,11 @@ processor core:
   movement.
 - One render at a time.
 
+If a command fails with ERR_CONNECTION_REFUSED at localhost, this machine does
+not let the session reach its own local server, and no setting of yours changes
+that: say that video rendering is not available on this server yet and stop.
+Do not retry and do not look for a way around it.
+
 ## 5. Hand it over
 
 The person cannot open a file on this machine. Upload it and give the file
@@ -124,9 +131,21 @@ curl -fsS -X PUT --data-binary @renders/NAME.mp4 -H 'Content-Type: video/mp4' 'U
 ```
 
 3. `files.complete_upload` with that `file_id`.
+
 4. In an answer in the AI panel write the file inline, on a line of its own:
    `[📎 file:FILE_ID NAME.mp4]`. The panel plays it in place. To send it into a
    conversation use `messages.send` with `attachments` (the file's id).
+
+If the first step is refused because your API key has limited data access,
+upload the file in one request instead (a file under 95 MB). The key and the
+address are the ones the DialogBrain channel uses: DIALOGBRAIN_TOKEN and
+DIALOGBRAIN_API_URL in the environment, else in
+~/.claude/channels/dialogbrain/.env. Never print the key. The answer's id is
+the file's id:
+
+```bash
+curl -fsS -H "Authorization: Bearer $DIALOGBRAIN_TOKEN" -F 'file=@renders/NAME.mp4;type=video/mp4' "$DIALOGBRAIN_API_URL/api/files"
+```
 
 Say in one line what the film is (length, format) and ask what to change.
 A change is an edit of the same project and a new render, not a new project.
