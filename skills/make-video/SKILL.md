@@ -10,8 +10,8 @@ the `hyperframes` command line plays in a headless browser and encodes with
 ffmpeg. No paid model is called and nothing is charged per video.
 
 It suits motion graphics: titles, text, shapes, charts, screenshots, logos and
-pictures that move, with music or a voice track if the person gives one. It
-does not film people or places. Filmed-looking footage is another tool,
+pictures that move, with a voiceover, music and effects when the film needs
+them (section 3). It does not film people or places. Filmed-looking footage is another tool,
 `videos.generate` (a paid cloud model the workspace's owner switches on): offer
 it only when the person asks for exactly that.
 
@@ -48,6 +48,7 @@ say what you chose and make it.
   shorts), square 1080x1080.
 - How long: 10 to 20 seconds unless they say otherwise.
 - Their colours, logo, pictures, music (files they send; never invent a logo).
+- A voiceover or not, and whose voice (`speech.generate` lists the voices).
 
 ## 3. Write it
 
@@ -89,6 +90,29 @@ What breaks a render when it is missed:
   by relative path.
 - A font the server may not have is loaded in the page (a web font link);
   otherwise the text falls back to a plain sans serif.
+
+### A voice, music, effects
+
+- **A voiceover** is the `speech.generate` tool: one call per scene with the
+  text, its language and a voice. It answers a `download_url`, the audio's
+  length (`duration_s`) and `words`, the time of every word. Download the WAV
+  into the project folder, make each scene as long as its audio, and time the
+  subtitles from `words`. Write numbers and abbreviations the way they are
+  said. If the tool refuses, say why in its words and offer the film without a
+  voice: do not install or call a voice service of your own.
+- **Music and effects**: a file the person sends, or one you synthesise
+  yourself in a few lines (ffmpeg's own generators, or Python's `wave` module:
+  a soft beat, a click, a whoosh). Never music taken from the internet: it
+  belongs to somebody.
+- An audio file is a clip like any other:
+
+```html
+<audio class="clip" data-start="0" data-duration="5.02" data-volume="1" src="scene1.wav"></audio>
+<audio class="clip" data-start="0" data-duration="20" data-volume="0.15" data-fade-out="1" src="music.wav"></audio>
+```
+
+  Keep music far under the voice (`data-volume` around 0.15); the other audio
+  attributes are in `docs data-attributes`.
 
 ## 4. Check, look, render
 
