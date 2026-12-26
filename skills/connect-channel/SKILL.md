@@ -34,6 +34,11 @@ One tool decides: `channels.connect`.
      where they read you: a code is scanned from ANOTHER screen, so for a
      person on the phone that holds the account start with
      `method: "pairing_code"` (WhatsApp) or `"phone"` (Telegram).
+   - **WhatsApp Business** (`"whatsapp_business"`, a business API number, not
+     the WhatsApp app on a phone): the person connects it in one sign-in at
+     Meta. Give the `connect_url` and the line in `what_the_person_does`.
+     Never ask for an access token, a phone number id, an account id or an
+     app secret, unless they say they run their own Meta app.
    - Otherwise, if the answer has `needs_person` true → this is not an
      error: the channel is connected by the person, not by the tool. Paste
      the `connect_url` as-is and say the one line in
