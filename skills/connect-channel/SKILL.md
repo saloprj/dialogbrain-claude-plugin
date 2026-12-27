@@ -20,8 +20,10 @@ One tool decides: `channels.connect`.
      again with `channel`, `credentials` and a `display_name`. Email means
      IMAP/SMTP with an APP password — say so; the provider refuses a normal
      account password. The person must also give the IMAP and SMTP hosts
-     (well known for major providers; ask otherwise). For Gmail prefer the
-     link (Google sign-in) over IMAP.
+     (well known for major providers; ask otherwise). Ask which mailbox it
+     is FIRST: when the answer has `google_sign_in`, a Gmail or Google
+     Workspace mailbox is connected with that link (one Google sign-in), and
+     you ask for no password at all.
    - **You answer the person in a messenger chat** (a bot, a client's
      panel bot, any chat outside the DialogBrain app: they have no
      DialogBrain login) and the channel is
@@ -68,5 +70,10 @@ One tool decides: `channels.connect`.
   20-30 seconds; the page shows the current one.
 - Never say "I connected it" when `needs_person` is true. The person does
   the connecting; you gave the link.
+- Google Docs, Sheets, Slides and Drive, Microsoft 365, Notion and the like
+  are integrations, not channels: call `integrations.list` and give the
+  person the `connect_url` of the entry under `available`.
+- Error `"channel_unavailable"` → that channel cannot be connected right
+  now. Say so in the tool's words and offer another channel; send no link.
 - A website widget is not a channel to connect: use the
   `setup-livechat-widget` skill.
