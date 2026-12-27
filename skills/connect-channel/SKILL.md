@@ -41,6 +41,12 @@ One tool decides: `channels.connect`.
      Meta. Give the `connect_url` and the line in `what_the_person_does`.
      Never ask for an access token, a phone number id, an account id or an
      app secret, unless they say they run their own Meta app.
+     In a messenger chat (no DialogBrain login) and when the answer has
+     `without_login`: call
+     `channels.connect_session.start(channel: "whatsapp_business")` and give
+     its `page_url` instead. That page has the same Meta button, needs no
+     login and works for an hour; there is no code to show. Then poll
+     `channels.connect_session.get` until `connected`.
    - Otherwise, if the answer has `needs_person` true → this is not an
      error: the channel is connected by the person, not by the tool. Paste
      the `connect_url` as-is and say the one line in
