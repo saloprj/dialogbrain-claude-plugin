@@ -53,12 +53,27 @@ say what you chose and make it.
 
 Two things you decide yourself when nothing was said about them:
 
-- **A reel, a story or a promo has sound.** At least a quiet beat and an effect
-  on the main cuts; silent only when they ask for silence.
-- **A film that shows somebody or somewhere has drawn pictures.** A character,
-  an animal, a place, a mood, a named style (anime, watercolour, 3D): draw it
-  with `images.generate`. A figure put together from CSS shapes looks like a
-  placeholder. Text, charts, screenshots and logos need no drawing.
+- **A reel, a story or a promo has sound.** A beat with a bass note and a
+  hi-hat in the tempo of the cuts, and an effect on the main cuts; a drone or a
+  single hum is not music. A film that explains something (tips, steps, news)
+  is spoken too: a voiceover with `speech.generate` unless they asked for none.
+  Silent only when they ask for silence.
+- **What can be shown is drawn.** Ask what the film is ABOUT, not what form it
+  takes: tips, a list, a quote or news about something a viewer can picture (a
+  game, a product, a dish, a trip, a person, an animal, a place) get a drawn
+  picture for every scene, with the words over it. Draw with `images.generate`;
+  a mood or a named style (anime, watercolour, 3D) is drawn too. A figure put
+  together from CSS shapes looks like a placeholder, and words on a plain
+  background with a few shapes are a slide, not a film. Only a subject with
+  nothing to picture (a rule, a number, a schedule), charts, screenshots and
+  logos need no drawing.
+- **The first second stops the scroll.** It opens on the brightest picture with
+  the hook in a few large words, never on a dark or empty frame: the first frame
+  is also the cover people see in a feed.
+- **For a channel that already has posts, look at them first** (the channel's
+  own list tool, for Instagram `instagram.list_media`): what they show, their
+  colours and how they sound. Make the new film belong among them; say it when
+  you chose to differ.
 
 ## 3. Write it
 
