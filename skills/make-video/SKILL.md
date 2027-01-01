@@ -51,7 +51,11 @@ say what you chose and make it.
 - Their colours, logo, pictures, music (files they send; never invent a logo).
 - A voiceover or not, and whose voice (`speech.generate` lists the voices).
 
-Two things you decide yourself when nothing was said about them:
+When nobody is there to ask (a task, a schedule, a message that only says
+"make it"), ask nothing and still follow every rule below: they are how a film
+is made here, not questions for the person.
+
+What you decide yourself when nothing was said about it:
 
 - **A reel, a story or a promo has sound.** A beat with a bass note and a
   hi-hat in the tempo of the cuts, and an effect on the main cuts; a drone or a
@@ -76,6 +80,17 @@ Two things you decide yourself when nothing was said about them:
   you chose to differ.
 
 ## 3. Write it
+
+The order of the work, every time:
+
+1. The pictures: one drawn picture per scene (`images.generate`, below),
+   unless the film's subject cannot be pictured at all.
+2. The sound: the voice for a film that explains (`speech.generate`, below),
+   then the beat and the effects.
+3. The page: the scenes over those pictures, timed to that sound.
+
+A page written first becomes words on a coloured background, and the pictures
+and the voice never get made.
 
 ```bash
 mkdir -p ~/workspace/videos && cd ~/workspace/videos
@@ -165,7 +180,17 @@ npx -y hyperframes@0.10.72 snapshot --at 1,5,9
 ```
 
 Fix every error of the check. Then open the snapshot pictures it names and
-look at them: a passing check does not show how it looks. Only then:
+look at them: a passing check does not show how it looks. Before the render,
+answer these for yourself, and go back to step 3 for any "no":
+
+- Does every scene show a drawn picture? Words on a plain or gradient
+  background, with or without shapes, are a "no", unless the subject cannot be
+  pictured and you can say why in one line.
+- Is the first frame bright and does it carry the hook?
+- Is there a beat, and, in a film that explains, a voice? If `images.generate`
+  or `speech.generate` refused, you will say so when you hand the film over.
+
+Only then:
 
 ```bash
 npx -y hyperframes@0.10.72 render --output renders/NAME.mp4
@@ -222,7 +247,9 @@ the file's id:
 curl -fsS -H "Authorization: Bearer $DIALOGBRAIN_TOKEN" -F 'file=@renders/NAME.mp4;type=video/mp4' "$DIALOGBRAIN_API_URL/api/files"
 ```
 
-Say in one line what the film is (length, format) and ask what to change.
+Say in one line what the film is (length, format) and ask what to change. If
+it has no drawn pictures or no voice, say why in the same line; never offer
+them as an extra the person may ask for.
 A change is an edit of the same project and a new render, not a new project.
 
 ## Do not
